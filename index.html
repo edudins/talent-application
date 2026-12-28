@@ -14,6 +14,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/form.css">
 </head>
 
 <body>
@@ -31,9 +32,619 @@
     <main id="main" class="page" tabindex="-1">
         <h1>Apply for representation</h1>
         <p class="lead">For creators aged 18 or over who want help with brand deals, live streaming and events.</p>
-        <div class="panel">
-            <p>The application form is being built. Please come back soon.</p>
-        </div>
+        <p class="demo-status">This form is still being built and does not work yet.</p>
+<p>Fill in everything unless it says (optional). It takes about 5 minutes.</p>
+<form id="application" method="post" novalidate>
+<section class="panel step" id="step-about" data-step="1" aria-labelledby="step-about-title">
+<h2 id="step-about-title" tabindex="-1">About you</h2>
+<div class="field">
+<label for="legalName">Full legal name</label>
+<p class="hint" id="legalName-hint">As on your passport or ID card</p>
+<input id="legalName" name="legalName" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="200" aria-describedby="legalName-hint">
+</div>
+<div class="field">
+<label for="stageName">Stage or creator name <span class="optional">(optional)</span></label>
+<input id="stageName" name="stageName" type="text" autocomplete="nickname" spellcheck="false" maxlength="100">
+</div>
+<fieldset class="field" id="dateOfBirth" aria-describedby="dateOfBirth-hint">
+<legend>Date of birth</legend>
+<p class="hint" id="dateOfBirth-hint">For example 27 3 1999. You must be 18 or over.</p>
+<div class="date">
+<div class="date__part">
+<label for="birthDay">Day</label>
+<input id="birthDay" name="birthDay" class="input--day" type="text" inputmode="numeric" maxlength="2" autocomplete="bday-day">
+</div>
+<div class="date__part">
+<label for="birthMonth">Month</label>
+<input id="birthMonth" name="birthMonth" class="input--day" type="text" inputmode="numeric" maxlength="2" autocomplete="bday-month">
+</div>
+<div class="date__part">
+<label for="birthYear">Year</label>
+<input id="birthYear" name="birthYear" class="input--year" type="text" inputmode="numeric" maxlength="4" autocomplete="bday-year">
+</div>
+</div>
+</fieldset>
+<div class="field">
+<label for="country">Country you live in</label>
+<select id="country" name="country" autocomplete="country">
+<option value="">Choose one</option>
+<option value="AF">Afghanistan</option>
+<option value="AX">Åland Islands</option>
+<option value="AL">Albania</option>
+<option value="DZ">Algeria</option>
+<option value="AS">American Samoa</option>
+<option value="AD">Andorra</option>
+<option value="AO">Angola</option>
+<option value="AI">Anguilla</option>
+<option value="AQ">Antarctica</option>
+<option value="AG">Antigua &amp; Barbuda</option>
+<option value="AR">Argentina</option>
+<option value="AM">Armenia</option>
+<option value="AW">Aruba</option>
+<option value="AU">Australia</option>
+<option value="AT">Austria</option>
+<option value="AZ">Azerbaijan</option>
+<option value="BS">Bahamas</option>
+<option value="BH">Bahrain</option>
+<option value="BD">Bangladesh</option>
+<option value="BB">Barbados</option>
+<option value="BY">Belarus</option>
+<option value="BE">Belgium</option>
+<option value="BZ">Belize</option>
+<option value="BJ">Benin</option>
+<option value="BM">Bermuda</option>
+<option value="BT">Bhutan</option>
+<option value="BO">Bolivia</option>
+<option value="BA">Bosnia &amp; Herzegovina</option>
+<option value="BW">Botswana</option>
+<option value="BV">Bouvet Island</option>
+<option value="BR">Brazil</option>
+<option value="IO">British Indian Ocean Territory</option>
+<option value="VG">British Virgin Islands</option>
+<option value="BN">Brunei</option>
+<option value="BG">Bulgaria</option>
+<option value="BF">Burkina Faso</option>
+<option value="BI">Burundi</option>
+<option value="KH">Cambodia</option>
+<option value="CM">Cameroon</option>
+<option value="CA">Canada</option>
+<option value="CV">Cape Verde</option>
+<option value="BQ">Caribbean Netherlands</option>
+<option value="KY">Cayman Islands</option>
+<option value="CF">Central African Republic</option>
+<option value="TD">Chad</option>
+<option value="CL">Chile</option>
+<option value="CN">China</option>
+<option value="CX">Christmas Island</option>
+<option value="CC">Cocos (Keeling) Islands</option>
+<option value="CO">Colombia</option>
+<option value="KM">Comoros</option>
+<option value="CG">Congo - Brazzaville</option>
+<option value="CD">Congo - Kinshasa</option>
+<option value="CK">Cook Islands</option>
+<option value="CR">Costa Rica</option>
+<option value="CI">Côte d’Ivoire</option>
+<option value="HR">Croatia</option>
+<option value="CU">Cuba</option>
+<option value="CW">Curaçao</option>
+<option value="CY">Cyprus</option>
+<option value="CZ">Czechia</option>
+<option value="DK">Denmark</option>
+<option value="DJ">Djibouti</option>
+<option value="DM">Dominica</option>
+<option value="DO">Dominican Republic</option>
+<option value="EC">Ecuador</option>
+<option value="EG">Egypt</option>
+<option value="SV">El Salvador</option>
+<option value="GQ">Equatorial Guinea</option>
+<option value="ER">Eritrea</option>
+<option value="EE">Estonia</option>
+<option value="SZ">Eswatini</option>
+<option value="ET">Ethiopia</option>
+<option value="FK">Falkland Islands</option>
+<option value="FO">Faroe Islands</option>
+<option value="FJ">Fiji</option>
+<option value="FI">Finland</option>
+<option value="FR">France</option>
+<option value="GF">French Guiana</option>
+<option value="PF">French Polynesia</option>
+<option value="TF">French Southern Territories</option>
+<option value="GA">Gabon</option>
+<option value="GM">Gambia</option>
+<option value="GE">Georgia</option>
+<option value="DE">Germany</option>
+<option value="GH">Ghana</option>
+<option value="GI">Gibraltar</option>
+<option value="GR">Greece</option>
+<option value="GL">Greenland</option>
+<option value="GD">Grenada</option>
+<option value="GP">Guadeloupe</option>
+<option value="GU">Guam</option>
+<option value="GT">Guatemala</option>
+<option value="GG">Guernsey</option>
+<option value="GN">Guinea</option>
+<option value="GW">Guinea-Bissau</option>
+<option value="GY">Guyana</option>
+<option value="HT">Haiti</option>
+<option value="HM">Heard &amp; McDonald Islands</option>
+<option value="HN">Honduras</option>
+<option value="HK">Hong Kong SAR China</option>
+<option value="HU">Hungary</option>
+<option value="IS">Iceland</option>
+<option value="IN">India</option>
+<option value="ID">Indonesia</option>
+<option value="IR">Iran</option>
+<option value="IQ">Iraq</option>
+<option value="IE">Ireland</option>
+<option value="IM">Isle of Man</option>
+<option value="IL">Israel</option>
+<option value="IT">Italy</option>
+<option value="JM">Jamaica</option>
+<option value="JP">Japan</option>
+<option value="JE">Jersey</option>
+<option value="JO">Jordan</option>
+<option value="KZ">Kazakhstan</option>
+<option value="KE">Kenya</option>
+<option value="KI">Kiribati</option>
+<option value="KW">Kuwait</option>
+<option value="KG">Kyrgyzstan</option>
+<option value="LA">Laos</option>
+<option value="LV">Latvia</option>
+<option value="LB">Lebanon</option>
+<option value="LS">Lesotho</option>
+<option value="LR">Liberia</option>
+<option value="LY">Libya</option>
+<option value="LI">Liechtenstein</option>
+<option value="LT">Lithuania</option>
+<option value="LU">Luxembourg</option>
+<option value="MO">Macao SAR China</option>
+<option value="MG">Madagascar</option>
+<option value="MW">Malawi</option>
+<option value="MY">Malaysia</option>
+<option value="MV">Maldives</option>
+<option value="ML">Mali</option>
+<option value="MT">Malta</option>
+<option value="MH">Marshall Islands</option>
+<option value="MQ">Martinique</option>
+<option value="MR">Mauritania</option>
+<option value="MU">Mauritius</option>
+<option value="YT">Mayotte</option>
+<option value="MX">Mexico</option>
+<option value="FM">Micronesia</option>
+<option value="MD">Moldova</option>
+<option value="MC">Monaco</option>
+<option value="MN">Mongolia</option>
+<option value="ME">Montenegro</option>
+<option value="MS">Montserrat</option>
+<option value="MA">Morocco</option>
+<option value="MZ">Mozambique</option>
+<option value="MM">Myanmar (Burma)</option>
+<option value="NA">Namibia</option>
+<option value="NR">Nauru</option>
+<option value="NP">Nepal</option>
+<option value="NL">Netherlands</option>
+<option value="NC">New Caledonia</option>
+<option value="NZ">New Zealand</option>
+<option value="NI">Nicaragua</option>
+<option value="NE">Niger</option>
+<option value="NG">Nigeria</option>
+<option value="NU">Niue</option>
+<option value="NF">Norfolk Island</option>
+<option value="KP">North Korea</option>
+<option value="MK">North Macedonia</option>
+<option value="MP">Northern Mariana Islands</option>
+<option value="NO">Norway</option>
+<option value="OM">Oman</option>
+<option value="PK">Pakistan</option>
+<option value="PW">Palau</option>
+<option value="PS">Palestinian Territories</option>
+<option value="PA">Panama</option>
+<option value="PG">Papua New Guinea</option>
+<option value="PY">Paraguay</option>
+<option value="PE">Peru</option>
+<option value="PH">Philippines</option>
+<option value="PN">Pitcairn Islands</option>
+<option value="PL">Poland</option>
+<option value="PT">Portugal</option>
+<option value="PR">Puerto Rico</option>
+<option value="QA">Qatar</option>
+<option value="RE">Réunion</option>
+<option value="RO">Romania</option>
+<option value="RU">Russia</option>
+<option value="RW">Rwanda</option>
+<option value="WS">Samoa</option>
+<option value="SM">San Marino</option>
+<option value="ST">São Tomé &amp; Príncipe</option>
+<option value="SA">Saudi Arabia</option>
+<option value="SN">Senegal</option>
+<option value="RS">Serbia</option>
+<option value="SC">Seychelles</option>
+<option value="SL">Sierra Leone</option>
+<option value="SG">Singapore</option>
+<option value="SX">Sint Maarten</option>
+<option value="SK">Slovakia</option>
+<option value="SI">Slovenia</option>
+<option value="SB">Solomon Islands</option>
+<option value="SO">Somalia</option>
+<option value="ZA">South Africa</option>
+<option value="GS">South Georgia &amp; South Sandwich Islands</option>
+<option value="KR">South Korea</option>
+<option value="SS">South Sudan</option>
+<option value="ES">Spain</option>
+<option value="LK">Sri Lanka</option>
+<option value="BL">St. Barthélemy</option>
+<option value="SH">St. Helena</option>
+<option value="KN">St. Kitts &amp; Nevis</option>
+<option value="LC">St. Lucia</option>
+<option value="MF">St. Martin</option>
+<option value="PM">St. Pierre &amp; Miquelon</option>
+<option value="VC">St. Vincent &amp; Grenadines</option>
+<option value="SD">Sudan</option>
+<option value="SR">Suriname</option>
+<option value="SJ">Svalbard &amp; Jan Mayen</option>
+<option value="SE">Sweden</option>
+<option value="CH">Switzerland</option>
+<option value="SY">Syria</option>
+<option value="TW">Taiwan</option>
+<option value="TJ">Tajikistan</option>
+<option value="TZ">Tanzania</option>
+<option value="TH">Thailand</option>
+<option value="TL">Timor-Leste</option>
+<option value="TG">Togo</option>
+<option value="TK">Tokelau</option>
+<option value="TO">Tonga</option>
+<option value="TT">Trinidad &amp; Tobago</option>
+<option value="TN">Tunisia</option>
+<option value="TR">Türkiye</option>
+<option value="TM">Turkmenistan</option>
+<option value="TC">Turks &amp; Caicos Islands</option>
+<option value="TV">Tuvalu</option>
+<option value="UM">U.S. Outlying Islands</option>
+<option value="VI">U.S. Virgin Islands</option>
+<option value="UG">Uganda</option>
+<option value="UA">Ukraine</option>
+<option value="AE">United Arab Emirates</option>
+<option value="GB">United Kingdom</option>
+<option value="US">United States</option>
+<option value="UY">Uruguay</option>
+<option value="UZ">Uzbekistan</option>
+<option value="VU">Vanuatu</option>
+<option value="VA">Vatican City</option>
+<option value="VE">Venezuela</option>
+<option value="VN">Vietnam</option>
+<option value="WF">Wallis &amp; Futuna</option>
+<option value="EH">Western Sahara</option>
+<option value="YE">Yemen</option>
+<option value="ZM">Zambia</option>
+<option value="ZW">Zimbabwe</option>
+</select>
+</div>
+<div class="field">
+<label for="city">City or town <span class="optional">(optional)</span></label>
+<input id="city" name="city" type="text" autocomplete="address-level2" maxlength="160">
+</div>
+<fieldset class="field" id="languages" aria-describedby="languages-hint">
+<legend>Languages you create content in</legend>
+<p class="hint" id="languages-hint">Choose all that apply</p>
+<div class="choice-grid">
+<label class="choice" for="languages-en"><input type="checkbox" id="languages-en" name="languages" value="en"><span>English</span></label>
+<label class="choice" for="languages-lv"><input type="checkbox" id="languages-lv" name="languages" value="lv"><span>Latvian</span></label>
+<label class="choice" for="languages-ru"><input type="checkbox" id="languages-ru" name="languages" value="ru"><span>Russian</span></label>
+<label class="choice" for="languages-de"><input type="checkbox" id="languages-de" name="languages" value="de"><span>German</span></label>
+<label class="choice" for="languages-es"><input type="checkbox" id="languages-es" name="languages" value="es"><span>Spanish</span></label>
+<label class="choice" for="languages-fr"><input type="checkbox" id="languages-fr" name="languages" value="fr"><span>French</span></label>
+<label class="choice" for="languages-pt"><input type="checkbox" id="languages-pt" name="languages" value="pt"><span>Portuguese</span></label>
+<label class="choice" for="languages-ar"><input type="checkbox" id="languages-ar" name="languages" value="ar"><span>Arabic</span></label>
+<label class="choice" for="languages-hi"><input type="checkbox" id="languages-hi" name="languages" value="hi"><span>Hindi</span></label>
+<label class="choice" for="languages-zh"><input type="checkbox" id="languages-zh" name="languages" value="zh"><span>Chinese</span></label>
+<label class="choice" for="languages-other"><input type="checkbox" id="languages-other" name="languages" value="other"><span>Another language</span></label>
+</div>
+<details class="more">
+<summary>More languages</summary>
+<div class="choice-grid">
+<label class="choice" for="languages-bn"><input type="checkbox" id="languages-bn" name="languages" value="bn"><span>Bangla</span></label>
+<label class="choice" for="languages-bg"><input type="checkbox" id="languages-bg" name="languages" value="bg"><span>Bulgarian</span></label>
+<label class="choice" for="languages-hr"><input type="checkbox" id="languages-hr" name="languages" value="hr"><span>Croatian</span></label>
+<label class="choice" for="languages-cs"><input type="checkbox" id="languages-cs" name="languages" value="cs"><span>Czech</span></label>
+<label class="choice" for="languages-da"><input type="checkbox" id="languages-da" name="languages" value="da"><span>Danish</span></label>
+<label class="choice" for="languages-nl"><input type="checkbox" id="languages-nl" name="languages" value="nl"><span>Dutch</span></label>
+<label class="choice" for="languages-et"><input type="checkbox" id="languages-et" name="languages" value="et"><span>Estonian</span></label>
+<label class="choice" for="languages-fil"><input type="checkbox" id="languages-fil" name="languages" value="fil"><span>Filipino</span></label>
+<label class="choice" for="languages-fi"><input type="checkbox" id="languages-fi" name="languages" value="fi"><span>Finnish</span></label>
+<label class="choice" for="languages-el"><input type="checkbox" id="languages-el" name="languages" value="el"><span>Greek</span></label>
+<label class="choice" for="languages-he"><input type="checkbox" id="languages-he" name="languages" value="he"><span>Hebrew</span></label>
+<label class="choice" for="languages-hu"><input type="checkbox" id="languages-hu" name="languages" value="hu"><span>Hungarian</span></label>
+<label class="choice" for="languages-id"><input type="checkbox" id="languages-id" name="languages" value="id"><span>Indonesian</span></label>
+<label class="choice" for="languages-it"><input type="checkbox" id="languages-it" name="languages" value="it"><span>Italian</span></label>
+<label class="choice" for="languages-ja"><input type="checkbox" id="languages-ja" name="languages" value="ja"><span>Japanese</span></label>
+<label class="choice" for="languages-ko"><input type="checkbox" id="languages-ko" name="languages" value="ko"><span>Korean</span></label>
+<label class="choice" for="languages-lt"><input type="checkbox" id="languages-lt" name="languages" value="lt"><span>Lithuanian</span></label>
+<label class="choice" for="languages-ms"><input type="checkbox" id="languages-ms" name="languages" value="ms"><span>Malay</span></label>
+<label class="choice" for="languages-no"><input type="checkbox" id="languages-no" name="languages" value="no"><span>Norwegian</span></label>
+<label class="choice" for="languages-fa"><input type="checkbox" id="languages-fa" name="languages" value="fa"><span>Persian</span></label>
+<label class="choice" for="languages-pl"><input type="checkbox" id="languages-pl" name="languages" value="pl"><span>Polish</span></label>
+<label class="choice" for="languages-ro"><input type="checkbox" id="languages-ro" name="languages" value="ro"><span>Romanian</span></label>
+<label class="choice" for="languages-sr"><input type="checkbox" id="languages-sr" name="languages" value="sr"><span>Serbian</span></label>
+<label class="choice" for="languages-sk"><input type="checkbox" id="languages-sk" name="languages" value="sk"><span>Slovak</span></label>
+<label class="choice" for="languages-sl"><input type="checkbox" id="languages-sl" name="languages" value="sl"><span>Slovenian</span></label>
+<label class="choice" for="languages-sw"><input type="checkbox" id="languages-sw" name="languages" value="sw"><span>Swahili</span></label>
+<label class="choice" for="languages-sv"><input type="checkbox" id="languages-sv" name="languages" value="sv"><span>Swedish</span></label>
+<label class="choice" for="languages-ta"><input type="checkbox" id="languages-ta" name="languages" value="ta"><span>Tamil</span></label>
+<label class="choice" for="languages-th"><input type="checkbox" id="languages-th" name="languages" value="th"><span>Thai</span></label>
+<label class="choice" for="languages-tr"><input type="checkbox" id="languages-tr" name="languages" value="tr"><span>Turkish</span></label>
+<label class="choice" for="languages-uk"><input type="checkbox" id="languages-uk" name="languages" value="uk"><span>Ukrainian</span></label>
+<label class="choice" for="languages-ur"><input type="checkbox" id="languages-ur" name="languages" value="ur"><span>Urdu</span></label>
+<label class="choice" for="languages-vi"><input type="checkbox" id="languages-vi" name="languages" value="vi"><span>Vietnamese</span></label>
+</div>
+</details>
+</fieldset>
+<div class="field">
+<label for="email">Email address</label>
+<p class="hint" id="email-hint">We would reply to this address</p>
+<input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="email-hint">
+</div>
+<div class="field">
+<label for="phone">Phone number <span class="optional">(optional)</span></label>
+<p class="hint" id="phone-hint">With the country code, for example +371 2000 0000. Only used if you are shortlisted.</p>
+<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="phone-hint">
+</div>
+<div class="actions">
+<button type="button" class="button" data-action="next">Continue</button>
+</div>
+</section>
+<section class="panel step" id="step-platforms" data-step="2" aria-labelledby="step-platforms-title">
+<h2 id="step-platforms-title" tabindex="-1">Your platforms</h2>
+<fieldset class="field" id="platforms" aria-describedby="platforms-hint">
+<legend>Where do you publish?</legend>
+<p class="hint" id="platforms-hint">Choose at least one</p>
+<div class="platform">
+<label class="choice" for="platforms-youtube"><input type="checkbox" id="platforms-youtube" name="platforms" value="youtube"><span>YouTube</span></label>
+<div class="platform__fields" id="youtube-fields">
+<div class="field">
+<label for="youtubeHandle">YouTube username or profile link</label>
+<input id="youtubeHandle" name="youtubeHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+</div>
+<div class="field">
+<label for="youtubeFollowers">Subscribers</label>
+<p class="hint" id="youtubeFollowers-hint">A whole number, for example 12500</p>
+<input id="youtubeFollowers" name="youtubeFollowers" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="youtubeFollowers-hint">
+</div>
+<div class="field">
+<label for="youtubeViews">Average views per video</label>
+<p class="hint" id="youtubeViews-hint">Over the last 30 days</p>
+<input id="youtubeViews" name="youtubeViews" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="youtubeViews-hint">
+</div>
+</div>
+</div>
+<div class="platform">
+<label class="choice" for="platforms-tiktok"><input type="checkbox" id="platforms-tiktok" name="platforms" value="tiktok"><span>TikTok</span></label>
+<div class="platform__fields" id="tiktok-fields">
+<div class="field">
+<label for="tiktokHandle">TikTok username or profile link</label>
+<input id="tiktokHandle" name="tiktokHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+</div>
+<div class="field">
+<label for="tiktokFollowers">Followers</label>
+<p class="hint" id="tiktokFollowers-hint">A whole number, for example 12500</p>
+<input id="tiktokFollowers" name="tiktokFollowers" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="tiktokFollowers-hint">
+</div>
+<div class="field">
+<label for="tiktokViews">Average views per video</label>
+<p class="hint" id="tiktokViews-hint">Over the last 30 days</p>
+<input id="tiktokViews" name="tiktokViews" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="tiktokViews-hint">
+</div>
+</div>
+</div>
+<div class="platform">
+<label class="choice" for="platforms-instagram"><input type="checkbox" id="platforms-instagram" name="platforms" value="instagram"><span>Instagram</span></label>
+<div class="platform__fields" id="instagram-fields">
+<div class="field">
+<label for="instagramHandle">Instagram username or profile link</label>
+<input id="instagramHandle" name="instagramHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+</div>
+<div class="field">
+<label for="instagramFollowers">Followers</label>
+<p class="hint" id="instagramFollowers-hint">A whole number, for example 12500</p>
+<input id="instagramFollowers" name="instagramFollowers" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="instagramFollowers-hint">
+</div>
+<div class="field">
+<label for="instagramViews">Average views per video</label>
+<p class="hint" id="instagramViews-hint">Over the last 30 days</p>
+<input id="instagramViews" name="instagramViews" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="instagramViews-hint">
+</div>
+</div>
+</div>
+<div class="platform">
+<label class="choice" for="platforms-twitch"><input type="checkbox" id="platforms-twitch" name="platforms" value="twitch"><span>Twitch</span></label>
+<div class="platform__fields" id="twitch-fields">
+<div class="field">
+<label for="twitchHandle">Twitch username or profile link</label>
+<input id="twitchHandle" name="twitchHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+</div>
+<div class="field">
+<label for="twitchFollowers">Followers</label>
+<p class="hint" id="twitchFollowers-hint">A whole number, for example 12500</p>
+<input id="twitchFollowers" name="twitchFollowers" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="twitchFollowers-hint">
+</div>
+<div class="field">
+<label for="twitchViews">Average viewers per stream</label>
+<p class="hint" id="twitchViews-hint">Over the last 30 days</p>
+<input id="twitchViews" name="twitchViews" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="twitchViews-hint">
+</div>
+</div>
+</div>
+</fieldset>
+<fieldset class="field" id="mainPlatform">
+<legend>Which is your main platform?</legend>
+<label class="choice" for="mainPlatform-youtube"><input type="radio" id="mainPlatform-youtube" name="mainPlatform" value="youtube"><span>YouTube</span></label>
+<label class="choice" for="mainPlatform-tiktok"><input type="radio" id="mainPlatform-tiktok" name="mainPlatform" value="tiktok"><span>TikTok</span></label>
+<label class="choice" for="mainPlatform-instagram"><input type="radio" id="mainPlatform-instagram" name="mainPlatform" value="instagram"><span>Instagram</span></label>
+<label class="choice" for="mainPlatform-twitch"><input type="radio" id="mainPlatform-twitch" name="mainPlatform" value="twitch"><span>Twitch</span></label>
+</fieldset>
+<div class="actions">
+<button type="button" class="button" data-action="next">Continue</button>
+<button type="button" class="button button--secondary" data-action="back">Back</button>
+</div>
+</section>
+<section class="panel step" id="step-content" data-step="3" aria-labelledby="step-content-title">
+<h2 id="step-content-title" tabindex="-1">Your content</h2>
+<div class="field">
+<label for="niche">Main topic of your content</label>
+<select id="niche" name="niche">
+<option value="">Choose one</option>
+<option value="gaming">Gaming</option>
+<option value="beauty">Beauty</option>
+<option value="fashion">Fashion</option>
+<option value="fitness">Fitness and sport</option>
+<option value="food">Food and cooking</option>
+<option value="travel">Travel</option>
+<option value="music">Music</option>
+<option value="comedy">Comedy</option>
+<option value="education">Education</option>
+<option value="tech">Technology</option>
+<option value="lifestyle">Lifestyle</option>
+<option value="other">Something else</option>
+</select>
+</div>
+<div class="field">
+<label for="secondNiche">Second topic <span class="optional">(optional)</span></label>
+<select id="secondNiche" name="secondNiche">
+<option value="">Choose one</option>
+<option value="gaming">Gaming</option>
+<option value="beauty">Beauty</option>
+<option value="fashion">Fashion</option>
+<option value="fitness">Fitness and sport</option>
+<option value="food">Food and cooking</option>
+<option value="travel">Travel</option>
+<option value="music">Music</option>
+<option value="comedy">Comedy</option>
+<option value="education">Education</option>
+<option value="tech">Technology</option>
+<option value="lifestyle">Lifestyle</option>
+<option value="other">Something else</option>
+</select>
+</div>
+<div class="field">
+<label for="bestLink">Link to your best recent content</label>
+<p class="hint" id="bestLink-hint">A video, post or clip that starts with https://</p>
+<input id="bestLink" name="bestLink" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048" aria-describedby="bestLink-hint">
+</div>
+<div class="field">
+<label for="pitch">Why should we represent you?</label>
+<p class="hint" id="pitch-hint">20 to 300 characters. Do not include health, religion or other sensitive details.</p>
+<textarea id="pitch" name="pitch" rows="5" aria-describedby="pitch-hint"></textarea>
+</div>
+<fieldset class="field" id="goals" aria-describedby="goals-hint">
+<legend>What do you want help with?</legend>
+<p class="hint" id="goals-hint">Choose all that apply</p>
+<label class="choice" for="goals-brandDeals"><input type="checkbox" id="goals-brandDeals" name="goals" value="brandDeals"><span>Brand deals</span></label>
+<label class="choice" for="goals-management"><input type="checkbox" id="goals-management" name="goals" value="management"><span>Day-to-day management</span></label>
+<label class="choice" for="goals-live"><input type="checkbox" id="goals-live" name="goals" value="live"><span>Live streaming</span></label>
+<label class="choice" for="goals-events"><input type="checkbox" id="goals-events" name="goals" value="events"><span>Events and appearances</span></label>
+</fieldset>
+<fieldset class="field" id="represented">
+<legend>Does another agency or manager represent you now?</legend>
+<label class="choice" for="represented-yes"><input type="radio" id="represented-yes" name="represented" value="yes"><span>Yes</span></label>
+<label class="choice" for="represented-no"><input type="radio" id="represented-no" name="represented" value="no"><span>No</span></label>
+<div class="conditional" id="agency-fields">
+<div class="field">
+<label for="agencyName">Name of the agency or manager</label>
+<input id="agencyName" name="agencyName" type="text" maxlength="160">
+</div>
+<fieldset class="field" id="contractEnd" aria-describedby="contractEnd-hint">
+<legend>When does the contract end? <span class="optional">(optional)</span></legend>
+<p class="hint" id="contractEnd-hint">For example 6 2027</p>
+<div class="date">
+<div class="date__part">
+<label for="endMonth">Month</label>
+<input id="endMonth" name="endMonth" class="input--day" type="text" inputmode="numeric" maxlength="2">
+</div>
+<div class="date__part">
+<label for="endYear">Year</label>
+<input id="endYear" name="endYear" class="input--year" type="text" inputmode="numeric" maxlength="4">
+</div>
+</div>
+</fieldset>
+</div>
+</fieldset>
+<fieldset class="field" id="portfolio" aria-describedby="portfolio-hint">
+<legend>Other links to your work <span class="optional">(optional)</span></legend>
+<p class="hint" id="portfolio-hint">Up to 5 links that start with https://</p>
+<div class="field">
+<label for="portfolio1">Link 1</label>
+<input id="portfolio1" name="portfolio1" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+</div>
+<details class="more">
+<summary>Add more links</summary>
+<div class="field">
+<label for="portfolio2">Link 2</label>
+<input id="portfolio2" name="portfolio2" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+</div>
+<div class="field">
+<label for="portfolio3">Link 3</label>
+<input id="portfolio3" name="portfolio3" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+</div>
+<div class="field">
+<label for="portfolio4">Link 4</label>
+<input id="portfolio4" name="portfolio4" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+</div>
+<div class="field">
+<label for="portfolio5">Link 5</label>
+<input id="portfolio5" name="portfolio5" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+</div>
+</details>
+</fieldset>
+<div class="field">
+<label for="photo">Photo of you <span class="optional">(optional)</span></label>
+<p class="hint" id="photo-hint">JPG, PNG or WebP, up to 5 MB, at least 400 pixels on each side. It stays on your device.</p>
+<input id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
+</div>
+<div class="field">
+<label for="heardFrom">How did you hear about us? <span class="optional">(optional)</span></label>
+<select id="heardFrom" name="heardFrom">
+<option value="">Choose one</option>
+<option value="social">Social media</option>
+<option value="search">Search engine</option>
+<option value="friend">A friend or another creator</option>
+<option value="event">An event</option>
+<option value="other">Somewhere else</option>
+</select>
+</div>
+<div class="actions">
+<button type="button" class="button" data-action="next">Continue</button>
+<button type="button" class="button button--secondary" data-action="back">Back</button>
+</div>
+</section>
+<section class="panel step" id="step-review" data-step="4" aria-labelledby="step-review-title">
+<h2 id="step-review-title" tabindex="-1">Check and send</h2>
+<p>Check your answers before you send them.</p>
+<div id="review-answers"></div>
+<fieldset class="field" id="consents">
+<legend>Before you send</legend>
+<h3>How your answers are used</h3>
+<p>Brightwake Talent is fictional. This demo sends nothing and stores nothing on a server.</p>
+<label class="choice" for="accurate"><input type="checkbox" id="accurate" name="accurate" value="yes"><span>My answers are true and I am 18 or over</span></label>
+<label class="choice" for="privacy"><input type="checkbox" id="privacy" name="privacy" value="yes"><span>I agree that my answers are used to assess this application</span></label>
+<label class="choice" for="talentPool"><input type="checkbox" id="talentPool" name="talentPool" value="yes"><span>Keep my details for future opportunities <span class="optional">(optional)</span></span></label>
+</fieldset>
+<div class="actions">
+<button type="submit" class="button">Send application</button>
+<button type="button" class="button button--secondary" data-action="back">Back</button>
+</div>
+</section>
+</form>
+<section class="panel" id="done" aria-labelledby="done-title" hidden>
+<h2 id="done-title" tabindex="-1">Application complete</h2>
+<p>Your reference number is <strong id="reference"></strong></p>
+<p>This is a demo, so nothing was sent. A real agency would reply by email within 10 working days.</p>
+<div class="actions">
+<button type="button" class="button button--secondary" data-action="restart">Start again</button>
+</div>
+</section>
+<section class="panel" id="too-young" aria-labelledby="too-young-title" hidden>
+<h2 id="too-young-title" tabindex="-1">You need to be 18 to apply</h2>
+<p>Thank you for your interest. We have not kept anything you typed. You are welcome to apply once you turn 18.</p>
+</section>
     </main>
 
     <footer class="site-footer">
