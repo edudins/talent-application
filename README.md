@@ -51,4 +51,5 @@ The steps are listed in [PLAN.md](PLAN.md). Done: 1 (page shell and design token
 2 (validation module and tests), 3 (markup and styling of all steps), 4 (step navigation, history,
 progress and focus), 5 (inline errors and error summary), 6 (conditional fields and age gate),
 7 (photo handling), 8 (review, simulated send, success screen and draft),
-9 (privacy notice page and design polish), 10 (audit).
+9 (privacy notice page and design polish), 10 (audit), 11 (card on the portfolio).
+All steps are done.
