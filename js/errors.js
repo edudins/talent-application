@@ -18,11 +18,11 @@ export function answers(form) {
 
 const checks = (step) => checkStep(step.id, answers(step.closest('form')));
 
-// The element that carries the error: a fieldset, a field, or a single consent checkbox's label.
+// The element that carries the error: a fieldset, a field, or the wrapper of one consent box.
 function container(key) {
   const target = document.getElementById(key);
   if (target.tagName === 'FIELDSET') return target;
-  return target.closest(target.type === 'checkbox' ? 'label' : '.field');
+  return target.closest(target.type === 'checkbox' ? '.consent' : '.field');
 }
 
 function describe(node, id, add) {
@@ -57,7 +57,7 @@ function mark({ key, controls, result }) {
     note.dataset.controls = controls.join(' ');
     note.append(element('span', { className: 'visually-hidden', textContent: 'Error: ' }), '');
     if (box.tagName === 'FIELDSET') box.querySelector(':scope > .hint, :scope > legend:not(:has(~ .hint))').after(note);
-    else if (box.tagName === 'LABEL') box.before(note);
+    else if (box.className.includes('consent')) box.prepend(note);
     else box.querySelector('input, select, textarea').before(note);
   }
   note.lastChild.textContent = message;
@@ -128,7 +128,7 @@ export function checkAndShow(step, { focus = true } = {}) {
 // While typing, errors are only removed, never added.
 function clearFixed(step, updateTitle) {
   const results = new Map(checks(step).map((item) => [item.key, item]));
-  for (const note of step.querySelectorAll('.error')) {
+  for (const note of step.querySelectorAll('.error[data-controls]')) {
     const key = note.id.replace(/-error$/, '');
     const item = results.get(key);
     // A field that no longer applies, such as an unticked platform's, has no result.

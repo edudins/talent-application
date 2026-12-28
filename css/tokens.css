@@ -6,6 +6,9 @@
     --color-text: #1c1a2b;
     --color-muted: #55516b;
     --color-border: #7d7897;
+    --color-line: #dedbec;
+    --color-selected: #efebff;
+    --shadow: 0 1px 2px rgb(28 26 43 / 0.06), 0 8px 24px rgb(28 26 43 / 0.06);
     --color-accent: #5b35d5;
     --color-on-accent: #ffffff;
     --color-error: #b3152f;
@@ -45,6 +48,9 @@
         --color-text: #f1eff9;
         --color-muted: #b7b3cc;
         --color-border: #7f7a9c;
+        --color-line: #34314a;
+        --color-selected: #2a2444;
+        --shadow: none;
         --color-accent: #b7a2ff;
         --color-on-accent: #1a0f45;
         --color-error: #ff9aa8;

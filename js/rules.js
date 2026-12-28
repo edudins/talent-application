@@ -63,7 +63,7 @@ const RULES = {
 
   'step-review': (a) => [
     check('accurate', v.consent(a.accurate, { what: 'confirm your answers are true' })),
-    check('privacy', v.consent(a.privacy, { what: 'agree to how your answers are used' })),
+    check('privacy', v.consent(a.privacy, { what: 'confirm you have read the privacy notice' })),
   ],
 };
 

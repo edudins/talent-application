@@ -1,5 +1,6 @@
 // Shows one step at a time. Without this script all steps stay visible on one page.
 import { watchConditions } from './conditional.js';
+import { watchCounter } from './counter.js';
 import { clearDraft, fillForm, loadDraft, saveDraft } from './draft.js';
 import { checkAndShow, goTo, isUnderAge, isValid, showField, watchFields } from './errors.js';
 import { watchPhoto } from './photo.js';
@@ -13,6 +14,7 @@ const progressText = document.getElementById('progress-text');
 const segments = [...progress.querySelectorAll('.progress__bar span')];
 const baseTitle = document.title;
 const intro = document.getElementById('intro');
+const lead = document.querySelector('.lead');
 const draftBar = document.getElementById('draft');
 const panels = [document.getElementById('too-young'), document.getElementById('done')];
 const [tooYoung, done] = panels;
@@ -27,7 +29,7 @@ const stepUrl = (number) => (number === 1 ? location.pathname + location.search 
 
 // Shows the form, or one of the screens that replace it.
 function swap(panel = null) {
-  for (const node of [form, progress, intro, draftBar]) node.hidden = panel !== null;
+  for (const node of [form, progress, lead, intro, draftBar]) node.hidden = panel !== null;
   for (const node of panels) node.hidden = node !== panel;
 }
 
@@ -59,6 +61,9 @@ function show(number, { focus = true } = {}) {
   current = number;
   stopSending();
   swap();
+  // The introduction is read once; later steps start higher up.
+  lead.hidden = number > 1;
+  intro.hidden = number > 1;
   steps.forEach((step, i) => { step.hidden = i !== number - 1; });
   segments.forEach((segment, i) => {
     segment.classList.toggle('is-done', i < number - 1);
@@ -190,6 +195,7 @@ window.addEventListener('popstate', (event) => {
 history.scrollRestoration = 'manual';
 history.replaceState({ step: 1 }, '', stepUrl(1));
 watchConditions(form);
+watchCounter(form);
 watchFields(form, updateTitle);
 watchPhoto(form, () => showField(document.getElementById('step-content'), 'photo', updateTitle));
 for (const step of steps) step.querySelector(':scope > h2').setAttribute('aria-describedby', 'progress-text');

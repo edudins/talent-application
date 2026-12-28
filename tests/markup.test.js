@@ -42,6 +42,14 @@ test('references point at elements that exist', () => {
   assert.deepEqual(references.filter((id) => !ids.has(id)), []);
 });
 
+test('the privacy page has the same security policy and is linked before sending', () => {
+  const privacy = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
+  const policy = /http-equiv="Content-Security-Policy"\s+content="([^"]+)"/;
+  assert.equal(privacy.match(policy)[1], html.match(policy)[1]);
+  assert.ok(html.indexOf('href="privacy.html"') < html.indexOf('type="submit"'));
+  assert.doesNotMatch(privacy, /\sstyle="|<style|<script|\son[a-z]+="/i);
+});
+
 test('no inline code or styles, which the security policy would block', () => {
   assert.doesNotMatch(html, /\sstyle="|<style|\son[a-z]+="|<script(?![^>]*\ssrc=)/i);
 });

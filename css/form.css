@@ -157,7 +157,7 @@ input.input--year {
 
 .choice-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
     column-gap: var(--space-4);
     margin-top: var(--space-2);
 }
@@ -180,6 +180,27 @@ input.input--year {
     padding: var(--space-1) var(--space-4);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+}
+
+/* The ticked platform stands out by its background and border, besides the tick itself. */
+.platform:has(> .choice input:checked) {
+    background: var(--color-selected);
+    border-color: var(--color-accent);
+}
+
+#consents legend {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-lead);
+}
+
+.consent .error {
+    margin: 0;
+}
+
+input:not([type="checkbox"], [type="radio"]):hover,
+select:hover,
+textarea:hover {
+    border-color: var(--color-accent);
 }
 
 .platform__fields,
@@ -341,12 +362,48 @@ input.input--year {
 }
 
 @media print {
-    .demo-notice ~ .site-header,
+    .site-header,
     .site-footer,
     .lead,
     .actions,
     .skip-link {
         display: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .step:not([hidden]),
+    #done:not([hidden]),
+    #too-young:not([hidden]) {
+        animation: appear 0.2s ease-out;
+    }
+
+    .button,
+    input,
+    select,
+    textarea,
+    .platform,
+    .progress__bar span {
+        transition: background-color 0.15s, border-color 0.15s, filter 0.15s, height 0.15s;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(0.5rem);
+        }
+    }
+}
+
+/* Windows contrast themes drop backgrounds, which the progress bar is made of. */
+@media (forced-colors: active) {
+    .progress__bar span {
+        border: 1px solid CanvasText;
+    }
+
+    .progress__bar .is-done,
+    .progress__bar .is-current {
+        background: CanvasText;
     }
 }
 

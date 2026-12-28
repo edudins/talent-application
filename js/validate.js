@@ -57,8 +57,10 @@ export function city(raw) {
 
 export const agencyName = (raw) => text(raw, { what: 'the agency name', min: 2, max: 80 });
 
+export const PITCH_MAX = 300;
+
 export function pitch(raw) {
-  return text(raw, { what: 'a short pitch', name: 'your pitch', min: 20, max: 300, multiline: true });
+  return text(raw, { what: 'a short pitch', name: 'your pitch', min: 20, max: PITCH_MAX, multiline: true });
 }
 
 const daysInMonth = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();

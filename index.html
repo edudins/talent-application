@@ -27,7 +27,7 @@
     </p>
 
     <header class="site-header">
-        <p class="site-header__brand">Brightwake Talent</p>
+        <p class="site-header__brand"><img src="favicon.svg" alt="" width="28" height="28">Brightwake Talent</p>
     </header>
 
     <main id="main" class="page" tabindex="-1">
@@ -538,6 +538,8 @@
 <label for="pitch">Why should we represent you?</label>
 <p class="hint" id="pitch-hint">20 to 300 characters. Do not include health, religion or other sensitive details.</p>
 <textarea id="pitch" name="pitch" rows="5" aria-describedby="pitch-hint"></textarea>
+<p class="hint" id="pitch-count" aria-hidden="true"></p>
+<p class="visually-hidden" id="pitch-count-status" role="status"></p>
 </div>
 <fieldset class="field" id="goals" aria-describedby="goals-hint">
 <legend>What do you want help with?</legend>
@@ -632,10 +634,14 @@
 <p class="visually-hidden" id="send-status" role="status"></p>
 <fieldset class="field" id="consents">
 <legend>Before you send</legend>
-<h3>How your answers are used</h3>
 <p>Brightwake Talent is fictional. This demo sends nothing and stores nothing on a server.</p>
+<p><a href="privacy.html" target="_blank" rel="noopener">Read the privacy notice (opens in a new tab)</a></p>
+<div class="consent">
 <label class="choice" for="accurate"><input type="checkbox" id="accurate" name="accurate" value="yes"><span>My answers are true and I am 18 or over</span></label>
-<label class="choice" for="privacy"><input type="checkbox" id="privacy" name="privacy" value="yes"><span>I agree that my answers are used to assess this application</span></label>
+</div>
+<div class="consent">
+<label class="choice" for="privacy"><input type="checkbox" id="privacy" name="privacy" value="yes"><span>I have read the privacy notice</span></label>
+</div>
 <label class="choice" for="talentPool"><input type="checkbox" id="talentPool" name="talentPool" value="yes"><span>Keep my details for future opportunities <span class="optional">(optional)</span></span></label>
 </fieldset>
 <div class="actions">
@@ -670,7 +676,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>A portfolio demo by <a href="https://www.dudins.lv/en/">Edgars Dūdiņš</a>.</p>
+        <p>A portfolio demo by <a href="https://www.dudins.lv/en/">Edgars Dūdiņš</a>. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>
     </footer>
 </body>
 

@@ -68,6 +68,9 @@ a {
 }
 
 .site-header__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     margin: 0;
     color: var(--color-accent);
     font-weight: 700;
@@ -88,8 +91,22 @@ a {
 .panel {
     padding: var(--space-6);
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.panel + .panel {
+    margin-top: var(--space-6);
+}
+
+.notice h2 {
+    margin: var(--space-6) 0 var(--space-2);
+    font-size: var(--text-lead);
+}
+
+.notice li {
+    margin-bottom: var(--space-2);
 }
 
 .panel > :first-child {
