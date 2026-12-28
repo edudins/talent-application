@@ -1,3 +1,5 @@
 exclude:
   - PLAN.md
   - README.md
+  - package.json
+  - tests

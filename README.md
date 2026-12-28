@@ -17,6 +17,14 @@ python -m http.server 8000
 
 Then open http://localhost:8000.
 
+## Tests
+
+Needs Node.js; no packages to install.
+
+```
+npm test
+```
+
 ## Limits
 
 - Checks in the browser are not security. A real service must repeat every one on a server.
@@ -26,4 +34,5 @@ Then open http://localhost:8000.
 
 ## Progress
 
-The steps are listed in [PLAN.md](PLAN.md). Done: step 1 (page shell and design tokens).
+The steps are listed in [PLAN.md](PLAN.md). Done: 1 (page shell and design tokens),
+2 (validation module and tests).
