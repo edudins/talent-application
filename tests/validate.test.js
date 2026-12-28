@@ -98,7 +98,7 @@ test('contract end is this month or later', () => {
   assert.deepEqual(end('12', '2026'), { ok: true, value: '2026-12' });
   rejects(end('11', '2026'), 'endPast');
   rejects(end('1', '2099'), 'endTooFar');
-  rejects(end('13', '2027'), 'dateInvalid');
+  rejects(end('13', '2027'), 'endInvalid');
 });
 
 test('email', () => {
@@ -220,6 +220,6 @@ test('photo name, type and content must agree', () => {
 
 test('every message fills its placeholders', () => {
   for (const key of Object.keys(ERRORS)) {
-    assert.doesNotMatch(errorText({ error: key, params: { what: 'x', min: 1, max: 2, platform: 'y' } }), /\{/);
+    assert.doesNotMatch(errorText({ error: key, params: { what: 'x', name: 'z', min: 1, max: 2, platform: 'y' } }), /\{/);
   }
 });

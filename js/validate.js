@@ -28,14 +28,14 @@ export function cleanText(raw, { multiline = false } = {}) {
 }
 
 // The shared part of every text field: clean, then check presence and length.
-function text(raw, { what, required = true, min = 1, max, multiline = false }) {
+function text(raw, { what, name = what, required = true, min = 1, max, multiline = false }) {
   const cleaned = cleanText(raw, { multiline });
   if (!cleaned.ok) return cleaned;
   const { value } = cleaned;
   if (value === '') return required ? fail('required', { what }) : pass('');
   if (!VISIBLE.test(value)) return fail('required', { what });
-  if (length(value) < min) return fail('tooShort', { min });
-  if (length(value) > max) return fail('tooLong', { max });
+  if (length(value) < min) return fail('tooShort', { name, min });
+  if (length(value) > max) return fail('tooLong', { name, max });
   return cleaned;
 }
 
@@ -58,7 +58,7 @@ export function city(raw) {
 export const agencyName = (raw) => text(raw, { what: 'the agency name', min: 2, max: 80 });
 
 export function pitch(raw) {
-  return text(raw, { what: 'a short pitch', min: 20, max: 300, multiline: true });
+  return text(raw, { what: 'a short pitch', name: 'your pitch', min: 20, max: 300, multiline: true });
 }
 
 const daysInMonth = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -87,7 +87,7 @@ export function contractEnd({ month, year } = {}, today = new Date()) {
   const m = String(month ?? '').trim();
   const y = String(year ?? '').trim();
   if (m === '' && y === '') return pass('');
-  if (!/^\d{1,2}$/.test(m) || !/^\d{4}$/.test(y) || Number(m) < 1 || Number(m) > 12) return fail('dateInvalid');
+  if (!/^\d{1,2}$/.test(m) || !/^\d{4}$/.test(y) || Number(m) < 1 || Number(m) > 12) return fail('endInvalid');
   const months = (Number(y) - today.getFullYear()) * 12 + Number(m) - (today.getMonth() + 1);
   if (months < 0) return fail('endPast');
   if (months > 240) return fail('endTooFar');
@@ -200,9 +200,9 @@ export function handle(platform, raw) {
 export function count(raw, { what = 'a number', required = true } = {}) {
   const value = String(raw ?? '').trim();
   if (value === '') return required ? fail('required', { what }) : pass(null);
-  if (!/^(\d+|\d{1,3}([ ,.\u00A0\u202F])\d{3}(\2\d{3})*)$/.test(value)) return fail('numberFormat');
+  if (!/^(\d+|\d{1,3}([ ,.\u00A0\u202F])\d{3}(\2\d{3})*)$/.test(value)) return fail('numberFormat', { what });
   const number = Number(value.replace(/\D/g, ''));
-  return number <= 1e9 ? pass(number) : fail('numberTooBig');
+  return number <= 1e9 ? pass(number) : fail('numberTooBig', { what });
 }
 
 export function choice(raw, allowed, { what = 'an option', required = true } = {}) {
@@ -219,32 +219,33 @@ export function choices(raw, allowed, { what = 'at least one option', min = 1, m
   return list.length <= max ? pass(list) : fail('tooMany', { max });
 }
 
-export const consent = (raw) => (raw === true ? pass(true) : fail('consent'));
+export const consent = (raw, { what = 'continue' } = {}) => (raw === true ? pass(true) : fail('consent', { what }));
 
 // An https link to a public website. A bare domain gets "https://" added.
-export function webUrl(raw, { required = true } = {}) {
+export function webUrl(raw, { what = 'a link', required = true } = {}) {
   const cleaned = cleanText(raw);
   if (!cleaned.ok) return cleaned;
   let value = cleaned.value;
-  if (value === '') return required ? fail('required', { what: 'a link' }) : pass('');
-  if (value.length > 2048 || /[\s\\]/.test(value)) return fail('urlFormat');
+  if (value === '') return required ? fail('required', { what }) : pass('');
+  const invalid = () => fail('urlFormat', { what });
+  if (value.length > 2048 || /[\s\\]/.test(value)) return invalid();
   if (/^[^/?#:@]+\.[^/?#:@]+([/?#].*)?$/.test(value)) value = `https://${value}`;
-  if (/^http:\/\//i.test(value)) return fail('urlInsecure');
-  if (!/^https:\/\//i.test(value)) return fail('urlFormat');
+  if (/^http:\/\//i.test(value)) return fail('urlInsecure', { what });
+  if (!/^https:\/\//i.test(value)) return invalid();
 
   let url;
   try {
     url = new URL(value);
   } catch {
-    return fail('urlFormat');
+    return invalid();
   }
   // The parser writes every IPv4 form as dotted numbers and IPv6 in brackets,
   // so requiring a non-numeric last label rejects IP addresses.
   const labels = url.hostname.split('.');
   const publicName = labels.length > 1 && labels.every(Boolean) && !/^\d+$/.test(labels.at(-1))
     && !['local', 'localhost', 'internal'].includes(labels.at(-1));
-  if (url.username || url.password || url.port || !publicName) return fail('urlFormat');
-  return url.href.length <= 2048 ? pass(url.href) : fail('urlFormat');
+  if (url.username || url.password || url.port || !publicName) return invalid();
+  return url.href.length <= 2048 ? pass(url.href) : invalid();
 }
 
 // Up to 5 optional links. Blank rows and repeats are dropped; `index` names the bad row.
