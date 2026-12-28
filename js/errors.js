@@ -96,6 +96,9 @@ function summary(step, failures) {
   return box;
 }
 
+// A valid date that is under 18 leads to the stop screen instead of an ordinary error.
+export const isUnderAge = (step) => checks(step).some((item) => item.result.error === 'underAge');
+
 // Checks a whole step. Returns true if it can be left.
 export function checkAndShow(step, { focus = true } = {}) {
   const results = checks(step);

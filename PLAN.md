@@ -9,7 +9,7 @@ creators for online representation and influencer work. It replaces the `submiss
 - Company name: "Brightwake Talent" (fictional; a web search on 2026-12-28 found no agency of that name)
 - Stack: plain HTML, CSS and JavaScript modules. No framework, no third-party scripts or fonts.
 - **Demo only: nothing is sent or stored on a server.** The page says so and asks for made-up data.
-- Adults only (18+). A younger applicant gets a kind stop screen and nothing is kept.
+- Adults only (18+). A younger applicant gets a kind stop screen; nothing is sent or stored, and a mistyped date can be corrected.
 - English first, all texts in one file, so LV/DE/RU can be added later.
 
 ## Flow and fields

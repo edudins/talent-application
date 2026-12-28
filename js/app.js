@@ -1,5 +1,6 @@
 // Shows one step at a time. Without this script all steps stay visible on one page.
-import { checkAndShow, watchFields } from './errors.js';
+import { watchConditions } from './conditional.js';
+import { checkAndShow, isUnderAge, watchFields } from './errors.js';
 
 const form = document.getElementById('application');
 const steps = [...form.querySelectorAll('.step')];
@@ -7,13 +8,37 @@ const progress = document.getElementById('progress');
 const progressText = document.getElementById('progress-text');
 const segments = [...progress.querySelectorAll('.progress__bar span')];
 const baseTitle = document.title;
+const intro = document.getElementById('intro');
+const tooYoung = document.getElementById('too-young');
 
 let current = 1;
 
 const stepUrl = (number) => (number === 1 ? location.pathname + location.search : `#${steps[number - 1].id}`);
 
+// Swaps between the form and the under-18 stop screen.
+function setStopped(stopped) {
+  for (const node of [form, progress, intro]) node.hidden = stopped;
+  tooYoung.hidden = !stopped;
+}
+
+function showStop() {
+  setStopped(true);
+  const heading = tooYoung.querySelector('h2');
+  document.title = `${heading.textContent} | ${baseTitle}`;
+  heading.focus({ preventScroll: true });
+  tooYoung.scrollIntoView();
+}
+
+// The stop screen follows step 1 in the history, so Back returns to the date of birth.
+function stop() {
+  if (current !== 1) go(1);
+  history.pushState({ tooYoung: true }, '', '#too-young');
+  showStop();
+}
+
 function show(number, { focus = true } = {}) {
   current = number;
+  setStopped(false);
   steps.forEach((step, i) => { step.hidden = i !== number - 1; });
   segments.forEach((segment, i) => {
     segment.classList.toggle('is-done', i < number - 1);
@@ -44,7 +69,11 @@ function go(number) {
   show(number);
 }
 
-const forward = () => { if (current < steps.length && checkAndShow(steps[current - 1])) go(current + 1); };
+function forward() {
+  if (current === steps.length) return;
+  if (isUnderAge(steps[current - 1])) stop();
+  else if (checkAndShow(steps[current - 1])) go(current + 1);
+}
 
 function back() {
   // Use the browser's history when it holds this step, so both Back buttons agree.
@@ -52,14 +81,16 @@ function back() {
   else go(current - 1);
 }
 
-form.addEventListener('click', (event) => {
+document.addEventListener('click', (event) => {
   const action = event.target.closest('[data-action]')?.dataset.action;
+  if (action === 'correct') history.back();
   if (action === 'next') forward();
   if (action === 'back') back();
 });
 
 // Browser "Forward" can pass a step edited since it was checked, so sending checks them all.
 function send() {
+  if (steps.some(isUnderAge)) return stop();
   const bad = steps.findIndex((step) => !checkAndShow(step, { focus: false }));
   if (bad === -1) return;
   if (bad !== current - 1) go(bad + 1);
@@ -76,12 +107,14 @@ form.addEventListener('submit', (event) => {
 
 window.addEventListener('popstate', (event) => {
   // Entries without a step, such as the "Skip to content" link, leave the step as it is.
+  if (event.state?.tooYoung) return showStop();
   const number = event.state?.step;
-  if (number && number !== current) show(number);
+  if (number && (number !== current || form.hidden)) show(number);
 });
 
 history.scrollRestoration = 'manual';
 history.replaceState({ step: 1 }, '', stepUrl(1));
+watchConditions(form);
 watchFields(form, updateTitle);
 for (const step of steps) step.querySelector(':scope > h2').setAttribute('aria-describedby', 'progress-text');
 progress.hidden = false;
