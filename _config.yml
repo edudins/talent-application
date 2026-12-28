@@ -1,4 +1,6 @@
 exclude:
+  - CLAUDE.md
+  - MAP.md
   - PLAN.md
   - README.md
   - package.json
