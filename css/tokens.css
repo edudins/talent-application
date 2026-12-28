@@ -1,20 +1,20 @@
 /* Design tokens: every colour, size and space used by the other stylesheets. */
 :root {
-    /* Colour, light theme */
-    --color-page: #f6f5fb;
-    --color-surface: #ffffff;
-    --color-text: #1c1a2b;
-    --color-muted: #55516b;
-    --color-border: #7d7897;
-    --color-line: #dedbec;
-    --color-selected: #efebff;
-    --shadow: 0 1px 2px rgb(28 26 43 / 0.06), 0 8px 24px rgb(28 26 43 / 0.06);
-    --color-accent: #5b35d5;
-    --color-on-accent: #ffffff;
-    --color-error: #b3152f;
-    --color-success: #12683a;
-    --color-notice: #fff1cc;
-    --color-on-notice: #3d2e00;
+    /* Colour, light theme: faded ship paint, weathered steel and rust */
+    --color-page: #cfccc0;
+    --color-surface: #e9e4d6;
+    --color-text: #211c17;
+    --color-muted: #4d463d;
+    --color-border: #6e655a;
+    --color-line: #b3ab9b;
+    --color-selected: #e2d2bd;
+    --shadow: 0 1px 2px rgb(33 28 23 / 0.12), 0 8px 24px rgb(33 28 23 / 0.12);
+    --color-accent: #83360f;
+    --color-on-accent: #fbf3e6;
+    --color-error: #9c0d1c;
+    --color-success: #1f5345;
+    --color-notice: #d9b45a;
+    --color-on-notice: #241803;
 
     /* Type */
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -44,19 +44,19 @@
 /* Screen only: printed pages use the light colours, as printers leave backgrounds white. */
 @media screen and (prefers-color-scheme: dark) {
     :root {
-        --color-page: #12111a;
-        --color-surface: #1c1a28;
-        --color-text: #f1eff9;
-        --color-muted: #b7b3cc;
-        --color-border: #7f7a9c;
-        --color-line: #34314a;
-        --color-selected: #2a2444;
+        --color-page: #121719;
+        --color-surface: #1d2426;
+        --color-text: #e9e0cf;
+        --color-muted: #b5ad9e;
+        --color-border: #877d70;
+        --color-line: #39433f;
+        --color-selected: #33271f;
         --shadow: none;
-        --color-accent: #b7a2ff;
-        --color-on-accent: #1a0f45;
-        --color-error: #ff9aa8;
-        --color-success: #6fdc9f;
-        --color-notice: #3b3012;
-        --color-on-notice: #ffe9ad;
+        --color-accent: #e58a52;
+        --color-on-accent: #1f0d03;
+        --color-error: #ff9d9d;
+        --color-success: #7fcdb0;
+        --color-notice: #4a3814;
+        --color-on-notice: #f6dfa6;
     }
 }

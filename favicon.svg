@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-    <rect width="32" height="32" rx="4" fill="#5b35d5"/>
-    <path fill="#fff" fill-rule="evenodd" d="M9 6h9.5a5.5 5.5 0 0 1 2.9 10.2A5.8 5.8 0 0 1 19 26H9zm5 4v4.5h4a2.25 2.25 0 0 0 0-4.500zm0 8v4h4.500a2 2 0 0 0 0-4z"/>
+    <rect width="32" height="32" rx="4" fill="#83360f"/>
+    <path fill="#fbf3e6" fill-rule="evenodd" d="M9 6h9.5a5.5 5.5 0 0 1 2.9 10.2A5.8 5.8 0 0 1 19 26H9zm5 4v4.5h4a2.25 2.25 0 0 0 0-4.500zm0 8v4h4.500a2 2 0 0 0 0-4z"/>
 </svg>
