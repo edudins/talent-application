@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'">
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex">
@@ -604,6 +604,11 @@
 <label for="photo">Photo of you <span class="optional">(optional)</span></label>
 <p class="hint" id="photo-hint">JPG, PNG or WebP, up to 5 MB, at least 400 pixels on each side. It stays on your device.</p>
 <input id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
+<p class="hint" id="photo-status" role="status"></p>
+<div class="photo-preview" id="photo-preview" hidden>
+<img id="photo-image" alt="Preview of your photo" hidden>
+<button type="button" class="button button--secondary" id="photo-remove">Remove photo</button>
+</div>
 </div>
 <div class="field">
 <label for="heardFrom">How did you hear about us? <span class="optional">(optional)</span></label>

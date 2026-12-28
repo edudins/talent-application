@@ -264,6 +264,21 @@ input.input--year {
     color: var(--color-error);
 }
 
+.photo-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.photo-preview img {
+    max-width: 10rem;
+    max-height: 10rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
 [hidden] {
     display: none !important;
 }

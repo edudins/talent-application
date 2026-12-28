@@ -36,4 +36,5 @@ npm test
 
 The steps are listed in [PLAN.md](PLAN.md). Done: 1 (page shell and design tokens),
 2 (validation module and tests), 3 (markup and styling of all steps), 4 (step navigation, history,
-progress and focus), 5 (inline errors and error summary), 6 (conditional fields and age gate).
+progress and focus), 5 (inline errors and error summary), 6 (conditional fields and age gate),
+7 (photo handling).

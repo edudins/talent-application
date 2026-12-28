@@ -1,6 +1,7 @@
 // Shows one step at a time. Without this script all steps stay visible on one page.
 import { watchConditions } from './conditional.js';
-import { checkAndShow, isUnderAge, watchFields } from './errors.js';
+import { checkAndShow, isUnderAge, showField, watchFields } from './errors.js';
+import { watchPhoto } from './photo.js';
 
 const form = document.getElementById('application');
 const steps = [...form.querySelectorAll('.step')];
@@ -116,6 +117,7 @@ history.scrollRestoration = 'manual';
 history.replaceState({ step: 1 }, '', stepUrl(1));
 watchConditions(form);
 watchFields(form, updateTitle);
+watchPhoto(form, () => showField(document.getElementById('step-content'), 'photo', updateTitle));
 for (const step of steps) step.querySelector(':scope > h2').setAttribute('aria-describedby', 'progress-text');
 progress.hidden = false;
 show(1, { focus: false });

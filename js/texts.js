@@ -26,6 +26,8 @@ export const ERRORS = Object.freeze({
   urlFormat: 'Enter {what} as a full link, for example https://example.com/video',
   urlInsecure: 'Start {what} with https://',
   tooManyLinks: 'Add no more than {max} links',
+  photoUnreadable: 'This file could not be opened as an image. Choose another',
+  photoBusy: 'Wait for the photo to finish loading',
   photoType: 'Choose a JPG, PNG or WebP image',
   photoEmpty: 'The file is empty. Choose another',
   photoTooBig: 'Choose a file of 5 MB or less',

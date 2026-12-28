@@ -1,5 +1,6 @@
 // Shows what is wrong: a message beside each field and a summary at the top of the step.
 // Text is only ever added with textContent.
+import { photoResult } from './photo.js';
 import { LISTS, TICKS, checkStep } from './rules.js';
 import { errorText } from './texts.js';
 
@@ -11,6 +12,7 @@ function answers(form) {
   const result = Object.fromEntries(data);
   for (const name of LISTS) result[name] = data.getAll(name);
   for (const name of TICKS) result[name] = data.has(name);
+  result.photo = photoResult();
   return result;
 }
 
@@ -131,6 +133,10 @@ function clearFixed(step, updateTitle) {
     if (!item) clear({ key, controls: note.dataset.controls.split(' ') });
     else if (item.result.ok) clear(item);
   }
+  dropEmptySummary(step, updateTitle);
+}
+
+function dropEmptySummary(step, updateTitle) {
   const box = step.querySelector('.error-summary');
   if (box && !box.querySelector('li')) {
     box.remove();
@@ -138,10 +144,17 @@ function clearFixed(step, updateTitle) {
   }
 }
 
+// Shows or clears one field's error at once, for a check that finishes by itself.
+export function showField(step, key, updateTitle) {
+  const item = checks(step).find((entry) => entry.key === key);
+  (item.result.ok ? clear : mark)(item);
+  dropEmptySummary(step, updateTitle);
+}
+
 // Checks a field once the applicant leaves it, but not one they only passed through.
 function checkLeft(step, control) {
   const item = checks(step).find((entry) => entry.controls.includes(control.name));
-  if (!item || control.type === 'checkbox' || control.type === 'radio') return;
+  if (!item || ['checkbox', 'radio', 'file'].includes(control.type)) return;
   if (inputs(item.controls).every((input) => input.value.trim() === '')) return;
   (item.result.ok ? clear : mark)(item);
 }

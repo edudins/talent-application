@@ -55,6 +55,8 @@ const RULES = {
       check('represented', v.choice(a.represented, ['yes', 'no'], { what: 'whether someone represents you now' })),
       ...agency,
       ...links,
+      // Checked by photo.js when the file is chosen, because reading it takes a moment.
+      check('photo', a.photo ?? { ok: true }),
       check('heardFrom', v.choice(a.heardFrom, HEARD_FROM, { required: false })),
     ];
   },
