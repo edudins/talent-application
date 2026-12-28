@@ -1,5 +1,5 @@
 /* Form controls and the four steps. Values come from tokens.css. */
-.step + .step,
+.step:not([hidden]) ~ .step:not([hidden]),
 #application + .panel {
     margin-top: var(--space-6);
 }
@@ -8,6 +8,40 @@ h2 {
     margin: 0 0 var(--space-6);
     font-size: 1.375rem;
     line-height: var(--line-title);
+}
+
+.progress {
+    padding-top: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.progress__text {
+    margin: 0 0 var(--space-2);
+    font-weight: 600;
+}
+
+.progress__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--space-3);
+}
+
+.progress__bar span {
+    flex: 1;
+    height: var(--space-1);
+    border-radius: var(--space-1);
+    background: var(--color-border);
+}
+
+.progress__bar .is-done,
+.progress__bar .is-current {
+    background: var(--color-accent);
+}
+
+/* Taller as well as coloured, so it does not rely on colour alone. */
+.progress__bar .is-current {
+    height: var(--space-3);
 }
 
 h3 {
