@@ -7,7 +7,7 @@ import { errorText } from './texts.js';
 const element = (tag, props = {}) => Object.assign(document.createElement(tag), props);
 const inputs = (names) => names.flatMap((name) => [...document.getElementsByName(name)]);
 
-function answers(form) {
+export function answers(form) {
   const data = new FormData(form);
   const result = Object.fromEntries(data);
   for (const name of LISTS) result[name] = data.getAll(name);
@@ -70,7 +70,7 @@ function mark({ key, controls, result }) {
   if (link) link.textContent = message;
 }
 
-function goTo(key, controls) {
+export function goTo(key, controls) {
   const [first] = inputs(controls);
   const folded = first.closest('details');
   if (folded) folded.open = true;
@@ -100,6 +100,8 @@ function summary(step, failures) {
 
 // A valid date that is under 18 leads to the stop screen instead of an ordinary error.
 export const isUnderAge = (step) => checks(step).some((item) => item.result.error === 'underAge');
+
+export const isValid = (step) => checks(step).every((item) => item.result.ok);
 
 // Checks a whole step. Returns true if it can be left.
 export function checkAndShow(step, { focus = true } = {}) {

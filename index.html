@@ -33,7 +33,6 @@
     <main id="main" class="page" tabindex="-1">
         <h1>Apply for representation</h1>
         <p class="lead">For creators aged 18 or over who want help with brand deals, live streaming and events.</p>
-        <p class="demo-status">This form is still being built and does not work yet.</p>
 <p id="intro">Fill in everything unless it says (optional). It takes about 5 minutes.</p>
 <div class="progress" id="progress" hidden>
 <p class="progress__text" id="progress-text"></p>
@@ -630,6 +629,7 @@
 <h2 id="step-review-title" tabindex="-1">Check and send</h2>
 <p>Check your answers before you send them.</p>
 <div id="review-answers"></div>
+<p class="visually-hidden" id="send-status" role="status"></p>
 <fieldset class="field" id="consents">
 <legend>Before you send</legend>
 <h3>How your answers are used</h3>
@@ -644,11 +644,19 @@
 </div>
 </section>
 </form>
+<div class="draft" id="draft" hidden>
+<p class="hint">Your answers are saved in this tab until you close it. Your photo and ticked boxes are not.</p>
+<p class="hint" id="draft-restored" role="status"></p>
+<button type="button" class="link-button" data-action="clear">Clear my answers</button>
+</div>
 <section class="panel" id="done" aria-labelledby="done-title" hidden>
 <h2 id="done-title" tabindex="-1">Application complete</h2>
 <p>Your reference number is <strong id="reference"></strong></p>
 <p>This is a demo, so nothing was sent. A real agency would reply by email within 10 working days.</p>
+<h3 class="answers-title">Your answers</h3>
+<div id="done-answers"></div>
 <div class="actions">
+<button type="button" class="button" data-action="print">Print or save a copy</button>
 <button type="button" class="button button--secondary" data-action="restart">Start again</button>
 </div>
 </section>
