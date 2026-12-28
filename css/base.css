@@ -9,7 +9,9 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--color-page);
+    /* Texture: "Rusty Metal 04" by Poly Haven, public domain (CC0). The veil keeps text readable. */
+    background-color: var(--color-page);
+    background-image: linear-gradient(var(--color-veil), var(--color-veil)), url("../img/rust.jpg");
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -37,7 +39,7 @@ a {
     left: var(--space-4);
     top: -10rem;
     padding: var(--space-3) var(--space-4);
-    background: var(--color-surface);
+    background: var(--color-solid);
     border-radius: var(--radius);
 }
 
@@ -65,10 +67,18 @@ a {
 
 .site-header {
     padding-top: var(--space-6);
+    text-align: center;
+}
+
+h1,
+.lead,
+#intro {
+    text-align: center;
 }
 
 .site-header__brand {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: var(--space-2);
     margin: 0;
@@ -92,6 +102,7 @@ a {
     padding: var(--space-6);
     background: var(--color-surface);
     border: 1px solid var(--color-line);
+    border-top: var(--space-2) solid var(--color-accent);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
@@ -119,6 +130,14 @@ a {
 
 .site-footer {
     padding-bottom: var(--space-6);
+    text-align: center;
     color: var(--color-muted);
     font-size: var(--text-small);
+}
+
+/* No texture on paper, or in contrast themes, which keep background pictures behind the text. */
+@media print, (forced-colors: active) {
+    body {
+        background-image: none;
+    }
 }

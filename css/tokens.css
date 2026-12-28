@@ -1,20 +1,27 @@
 /* Design tokens: every colour, size and space used by the other stylesheets. */
 :root {
-    /* Colour, light theme: faded ship paint, weathered steel and rust */
-    --color-page: #cfccc0;
-    --color-surface: #e9e4d6;
-    --color-text: #211c17;
-    --color-muted: #4d463d;
-    --color-border: #6e655a;
-    --color-line: #b3ab9b;
-    --color-selected: #e2d2bd;
-    --shadow: 0 1px 2px rgb(33 28 23 / 0.12), 0 8px 24px rgb(33 28 23 / 0.12);
-    --color-accent: #83360f;
-    --color-on-accent: #fbf3e6;
-    --color-error: #9c0d1c;
-    --color-success: #1f5345;
+    /* Colour: cream lettering on rust-painted panels over a rusted hull */
+    --color-page: #3a2418;
+    --color-veil: rgb(20 11 6 / 0.5);
+    --color-surface: rgb(116 48 17 / 0.94);
+    --color-solid: #743011;
+    --color-text: #fbf3e6;
+    --color-muted: #f2dfc4;
+    --color-border: #d9bd98;
+    --color-line: rgb(251 243 230 / 0.25);
+    --color-selected: rgb(20 8 2 / 0.35);
+    --color-accent: #ffce8a;
+    --color-on-accent: #2a1204;
+    --color-field: #f4eee0;
+    --color-field-text: #211c17;
+    --color-field-border: #6e655a;
+    --color-field-hover: #83360f;
+    --color-alert: #f9efe2;
+    --color-error: #8c0a18;
+    --color-error-mark: #ff9d8a;
     --color-notice: #d9b45a;
     --color-on-notice: #241803;
+    --shadow: 0 12px 32px rgb(0 0 0 / 0.45);
 
     /* Type */
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -35,28 +42,33 @@
     --space-12: 3rem;
 
     /* Shape and size */
-    --radius: 0.75rem;
+    --radius: 0.5rem;
     --page-width: 40rem;
     --target-size: 2.75rem;
     --focus-width: 3px;
 }
 
-/* Screen only: printed pages use the light colours, as printers leave backgrounds white. */
+/* Below decks: the same ship with the lights low. */
 @media screen and (prefers-color-scheme: dark) {
     :root {
-        --color-page: #121719;
-        --color-surface: #1d2426;
-        --color-text: #e9e0cf;
-        --color-muted: #b5ad9e;
-        --color-border: #877d70;
-        --color-line: #39433f;
-        --color-selected: #33271f;
+        --color-veil: rgb(8 6 4 / 0.72);
+        --color-surface: rgb(52 25 12 / 0.95);
+        --color-solid: #34190c;
+        --color-field: #e4dccb;
+        --color-alert: #ecdfcf;
+    }
+}
+
+/* Paper: dark ink, no textures. */
+@media print {
+    :root {
+        --color-page: #fff;
+        --color-surface: #fff;
+        --color-text: #111;
+        --color-muted: #333;
+        --color-line: #bbb;
+        --color-border: #666;
+        --color-accent: #5a2308;
         --shadow: none;
-        --color-accent: #e58a52;
-        --color-on-accent: #1f0d03;
-        --color-error: #ff9d9d;
-        --color-success: #7fcdb0;
-        --color-notice: #4a3814;
-        --color-on-notice: #f6dfa6;
     }
 }

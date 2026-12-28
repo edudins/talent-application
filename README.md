@@ -9,6 +9,9 @@ Live: https://www.dudins.lv/talent-application/
 
 Plain HTML, CSS and JavaScript: no framework, no build step, no third-party code.
 
+The background is [Rusty Metal 04](https://polyhaven.com/a/rusty_metal_04) from Poly Haven, in the
+public domain (CC0).
+
 ## Run it locally
 
 ```
