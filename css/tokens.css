@@ -41,7 +41,8 @@
     --focus-width: 3px;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Screen only: printed pages use the light colours, as printers leave backgrounds white. */
+@media screen and (prefers-color-scheme: dark) {
     :root {
         --color-page: #12111a;
         --color-surface: #1c1a28;

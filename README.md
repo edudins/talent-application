@@ -25,6 +25,16 @@ Needs Node.js; no packages to install.
 npm test
 ```
 
+## Audit (2026-12-28)
+
+- axe-core 4.14: no violations on any screen or error state, light and dark.
+- Lighthouse 13: performance, accessibility and best practices 100. SEO is low on purpose: the
+  page asks search engines not to index it.
+- A whole application filled in with the keyboard only, in Microsoft Edge.
+- No sideways scroll at 320px (400% zoom), also with wider text spacing.
+- Hostile inputs are rejected or stay plain text; no requests are made while filling in the form.
+- **Not done:** testing with a screen reader, on a real phone, and in Firefox or Safari.
+
 ## Limits
 
 - Checks in the browser are not security. A real service must repeat every one on a server.
@@ -38,4 +48,4 @@ The steps are listed in [PLAN.md](PLAN.md). Done: 1 (page shell and design token
 2 (validation module and tests), 3 (markup and styling of all steps), 4 (step navigation, history,
 progress and focus), 5 (inline errors and error summary), 6 (conditional fields and age gate),
 7 (photo handling), 8 (review, simulated send, success screen and draft),
-9 (privacy notice page and design polish).
+9 (privacy notice page and design polish), 10 (audit).

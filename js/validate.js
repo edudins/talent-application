@@ -9,7 +9,8 @@ const fail = (error, params = {}) => ({ ok: false, error, params });
 // The joiners U+200C and U+200D stay: Persian, Indic scripts and emoji need them.
 const FORBIDDEN = /[\p{Cc}\p{Cs}\u061C\u200B\u200E\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/u;
 const STACKED_MARKS = /\p{M}{5,}/u;
-const VISIBLE = /[^\p{Z}\p{C}\p{M}]/u;
+// Some letters and symbols draw nothing, such as the Hangul filler and the empty Braille pattern.
+const VISIBLE = /[^\p{Z}\p{C}\p{M}\p{Default_Ignorable_Code_Point}\u2800]/u;
 
 export const length = (text) => [...text].length;
 
@@ -42,7 +43,7 @@ function text(raw, { what, name = what, required = true, min = 1, max, multiline
 export function legalName(raw) {
   const result = text(raw, { what: 'your full name', max: 100 });
   if (!result.ok) return result;
-  const allowed = /^[\p{L}\p{M} '’\-.,\u200C\u200D]+$/u.test(result.value) && /\p{L}/u.test(result.value);
+  const allowed = /^[\p{L}\p{M} '’\-.,·\u200C\u200D]+$/u.test(result.value) && /\p{L}/u.test(result.value);
   return allowed ? result : fail('nameCharacters');
 }
 
@@ -51,7 +52,7 @@ export const stageName = (raw) => text(raw, { what: 'your stage name', required:
 export function city(raw) {
   const result = text(raw, { what: 'your city', required: false, max: 85 });
   if (!result.ok || result.value === '') return result;
-  const allowed = /^[\p{L}\p{M}\p{N} '’\-.,()/\u200C\u200D]+$/u.test(result.value) && /\p{L}/u.test(result.value);
+  const allowed = /^[\p{L}\p{M}\p{N} '’\-.,·()/\u200C\u200D]+$/u.test(result.value) && /\p{L}/u.test(result.value);
   return allowed ? result : fail('cityCharacters');
 }
 
@@ -115,8 +116,9 @@ export function phone(raw) {
   const cleaned = cleanText(raw);
   if (!cleaned.ok) return cleaned;
   if (cleaned.value === '') return pass('');
-  if (!/^\+?[\d ().-]+$/.test(cleaned.value)) return fail('phoneFormat');
-  const number = cleaned.value
+  const typed = cleaned.value.replace(/^\((\+|00)(\d+)\)/, '$1$2'); // "(+371) 2000 0000"
+  if (!/^\+?[\d ().-]+$/.test(typed)) return fail('phoneFormat');
+  const number = typed
     .replace(/^(\+|00)(.*)\(0\)/, '$1$2') // "+44 (0)20" is dialled without the 0
     .replace(/[ ().-]/g, '')
     .replace(/^00/, '+');

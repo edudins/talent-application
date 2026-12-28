@@ -6,6 +6,7 @@ import { checkAndShow, goTo, isUnderAge, isValid, showField, watchFields } from 
 import { watchPhoto } from './photo.js';
 import { newReference } from './reference.js';
 import { renderAnswers } from './review.js';
+import { watchTyping } from './typing.js';
 
 const form = document.getElementById('application');
 const steps = [...form.querySelectorAll('.step')];
@@ -185,15 +186,28 @@ window.addEventListener('popstate', (event) => {
     history.replaceState({ done: true }, '', '#done');
     return showPanel(done);
   }
-  if (event.state?.tooYoung) return showPanel(tooYoung);
-  // Entries without a step, such as the "Skip to content" link, leave the step as it is.
-  const number = event.state?.step;
-  if (number && (number !== current || form.hidden)) show(number);
+  const state = event.state ?? {};
+  // The date may have been corrected since the stop screen was added to the history.
+  if (state.tooYoung && isUnderAge(steps[0])) return showPanel(tooYoung);
+  const number = state.tooYoung ? 1 : state.step;
+  if (number && (number !== current || form.hidden)) {
+    show(number);
+    persist();
+  }
   return undefined;
 });
 
+// Moves focus without adding a history entry, which would get in the way of Back.
+document.querySelector('.skip-link').addEventListener('click', (event) => {
+  event.preventDefault();
+  document.getElementById('main').focus();
+});
+
+// Set after a reload: the earlier steps are then already in the history.
+const reloadedStep = history.state?.step;
 history.scrollRestoration = 'manual';
 history.replaceState({ step: 1 }, '', stepUrl(1));
+watchTyping(form);
 watchConditions(form);
 watchCounter(form);
 watchFields(form, updateTitle);
@@ -210,11 +224,21 @@ if (draft) {
   // Return to where the applicant was, but not past a step that is no longer complete.
   const incomplete = steps.findIndex((step) => !isValid(step)) + 1;
   const target = Math.max(1, Math.min(draft.step, incomplete || steps.length, steps.length));
-  for (let number = 2; number <= target; number += 1) {
-    history.pushState({ step: number }, '', stepUrl(number));
+  if (reloadedStep) {
+    history.replaceState({ step: target }, '', stepUrl(target));
+  } else {
+    for (let number = 2; number <= target; number += 1) {
+      history.pushState({ step: number }, '', stepUrl(number));
+    }
   }
   show(target, { focus: false });
   document.getElementById('draft-restored').textContent = 'Your earlier answers are back. Add your photo again if you had one.';
 }
 
-for (const type of ['input', 'change']) form.addEventListener(type, persist);
+for (const type of ['input', 'change']) {
+  form.addEventListener(type, () => {
+    // Editing while "Sending…" cancels it, so that nothing unchecked is ever "sent".
+    if (sending) stopSending();
+    persist();
+  });
+}

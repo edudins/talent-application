@@ -50,6 +50,10 @@ test('the privacy page has the same security policy and is linked before sending
   assert.doesNotMatch(privacy, /\sstyle="|<style|<script|\son[a-z]+="/i);
 });
 
+test('nothing is cut short as it is typed or pasted', () => {
+  assert.doesNotMatch(html, /maxlength/);
+});
+
 test('no inline code or styles, which the security policy would block', () => {
   assert.doesNotMatch(html, /\sstyle="|<style|\son[a-z]+="|<script(?![^>]*\ssrc=)/i);
 });

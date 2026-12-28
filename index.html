@@ -21,10 +21,10 @@
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <p class="demo-notice">
+    <aside class="demo-notice" aria-label="Demo notice">
         <strong>Demo.</strong> Brightwake Talent is not a real company. Nothing is sent or stored by us.
         Use made-up data.
-    </p>
+    </aside>
 
     <header class="site-header">
         <p class="site-header__brand"><img src="favicon.svg" alt="" width="28" height="28">Brightwake Talent</p>
@@ -45,11 +45,11 @@
 <div class="field">
 <label for="legalName">Full legal name</label>
 <p class="hint" id="legalName-hint">As on your passport or ID card</p>
-<input id="legalName" name="legalName" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="200" aria-describedby="legalName-hint">
+<input id="legalName" name="legalName" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" aria-describedby="legalName-hint">
 </div>
 <div class="field">
 <label for="stageName">Stage or creator name <span class="optional">(optional)</span></label>
-<input id="stageName" name="stageName" type="text" autocomplete="nickname" spellcheck="false" maxlength="100">
+<input id="stageName" name="stageName" type="text" autocomplete="nickname" spellcheck="false">
 </div>
 <fieldset class="field" id="dateOfBirth" aria-describedby="dateOfBirth-hint">
 <legend>Date of birth</legend>
@@ -57,15 +57,15 @@
 <div class="date">
 <div class="date__part">
 <label for="birthDay">Day</label>
-<input id="birthDay" name="birthDay" class="input--day" type="text" inputmode="numeric" maxlength="2" autocomplete="bday-day">
+<input id="birthDay" name="birthDay" class="input--day" type="text" inputmode="numeric" autocomplete="bday-day">
 </div>
 <div class="date__part">
 <label for="birthMonth">Month</label>
-<input id="birthMonth" name="birthMonth" class="input--day" type="text" inputmode="numeric" maxlength="2" autocomplete="bday-month">
+<input id="birthMonth" name="birthMonth" class="input--day" type="text" inputmode="numeric" autocomplete="bday-month">
 </div>
 <div class="date__part">
 <label for="birthYear">Year</label>
-<input id="birthYear" name="birthYear" class="input--year" type="text" inputmode="numeric" maxlength="4" autocomplete="bday-year">
+<input id="birthYear" name="birthYear" class="input--year" type="text" inputmode="numeric" autocomplete="bday-year">
 </div>
 </div>
 </fieldset>
@@ -326,7 +326,7 @@
 </div>
 <div class="field">
 <label for="city">City or town <span class="optional">(optional)</span></label>
-<input id="city" name="city" type="text" autocomplete="address-level2" maxlength="160">
+<input id="city" name="city" type="text" autocomplete="address-level2">
 </div>
 <fieldset class="field" id="languages" aria-describedby="languages-hint">
 <legend>Languages you create content in</legend>
@@ -386,12 +386,12 @@
 <div class="field">
 <label for="email">Email address</label>
 <p class="hint" id="email-hint">We would reply to this address</p>
-<input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="email-hint">
+<input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="email-hint">
 </div>
 <div class="field">
 <label for="phone">Phone number <span class="optional">(optional)</span></label>
 <p class="hint" id="phone-hint">With the country code, for example +371 2000 0000. Only used if you are shortlisted.</p>
-<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="phone-hint">
+<input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint">
 </div>
 <div class="actions">
 <button type="button" class="button" data-action="next">Continue</button>
@@ -407,17 +407,17 @@
 <div class="platform__fields" id="youtube-fields">
 <div class="field">
 <label for="youtubeHandle">YouTube username or profile link</label>
-<input id="youtubeHandle" name="youtubeHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+<input id="youtubeHandle" name="youtubeHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false">
 </div>
 <div class="field">
 <label for="youtubeFollowers">Subscribers</label>
 <p class="hint" id="youtubeFollowers-hint">A whole number, for example 12500</p>
-<input id="youtubeFollowers" name="youtubeFollowers" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="youtubeFollowers-hint">
+<input id="youtubeFollowers" name="youtubeFollowers" class="input--short" type="text" inputmode="numeric" aria-describedby="youtubeFollowers-hint">
 </div>
 <div class="field">
 <label for="youtubeViews">Average views per video</label>
 <p class="hint" id="youtubeViews-hint">Over the last 30 days</p>
-<input id="youtubeViews" name="youtubeViews" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="youtubeViews-hint">
+<input id="youtubeViews" name="youtubeViews" class="input--short" type="text" inputmode="numeric" aria-describedby="youtubeViews-hint">
 </div>
 </div>
 </div>
@@ -426,17 +426,17 @@
 <div class="platform__fields" id="tiktok-fields">
 <div class="field">
 <label for="tiktokHandle">TikTok username or profile link</label>
-<input id="tiktokHandle" name="tiktokHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+<input id="tiktokHandle" name="tiktokHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false">
 </div>
 <div class="field">
 <label for="tiktokFollowers">Followers</label>
 <p class="hint" id="tiktokFollowers-hint">A whole number, for example 12500</p>
-<input id="tiktokFollowers" name="tiktokFollowers" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="tiktokFollowers-hint">
+<input id="tiktokFollowers" name="tiktokFollowers" class="input--short" type="text" inputmode="numeric" aria-describedby="tiktokFollowers-hint">
 </div>
 <div class="field">
 <label for="tiktokViews">Average views per video</label>
 <p class="hint" id="tiktokViews-hint">Over the last 30 days</p>
-<input id="tiktokViews" name="tiktokViews" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="tiktokViews-hint">
+<input id="tiktokViews" name="tiktokViews" class="input--short" type="text" inputmode="numeric" aria-describedby="tiktokViews-hint">
 </div>
 </div>
 </div>
@@ -445,17 +445,17 @@
 <div class="platform__fields" id="instagram-fields">
 <div class="field">
 <label for="instagramHandle">Instagram username or profile link</label>
-<input id="instagramHandle" name="instagramHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+<input id="instagramHandle" name="instagramHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false">
 </div>
 <div class="field">
 <label for="instagramFollowers">Followers</label>
 <p class="hint" id="instagramFollowers-hint">A whole number, for example 12500</p>
-<input id="instagramFollowers" name="instagramFollowers" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="instagramFollowers-hint">
+<input id="instagramFollowers" name="instagramFollowers" class="input--short" type="text" inputmode="numeric" aria-describedby="instagramFollowers-hint">
 </div>
 <div class="field">
 <label for="instagramViews">Average views per video</label>
 <p class="hint" id="instagramViews-hint">Over the last 30 days</p>
-<input id="instagramViews" name="instagramViews" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="instagramViews-hint">
+<input id="instagramViews" name="instagramViews" class="input--short" type="text" inputmode="numeric" aria-describedby="instagramViews-hint">
 </div>
 </div>
 </div>
@@ -464,17 +464,17 @@
 <div class="platform__fields" id="twitch-fields">
 <div class="field">
 <label for="twitchHandle">Twitch username or profile link</label>
-<input id="twitchHandle" name="twitchHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+<input id="twitchHandle" name="twitchHandle" type="text" autocapitalize="none" autocorrect="off" spellcheck="false">
 </div>
 <div class="field">
 <label for="twitchFollowers">Followers</label>
 <p class="hint" id="twitchFollowers-hint">A whole number, for example 12500</p>
-<input id="twitchFollowers" name="twitchFollowers" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="twitchFollowers-hint">
+<input id="twitchFollowers" name="twitchFollowers" class="input--short" type="text" inputmode="numeric" aria-describedby="twitchFollowers-hint">
 </div>
 <div class="field">
 <label for="twitchViews">Average viewers per stream</label>
 <p class="hint" id="twitchViews-hint">Over the last 30 days</p>
-<input id="twitchViews" name="twitchViews" class="input--short" type="text" inputmode="numeric" maxlength="20" aria-describedby="twitchViews-hint">
+<input id="twitchViews" name="twitchViews" class="input--short" type="text" inputmode="numeric" aria-describedby="twitchViews-hint">
 </div>
 </div>
 </div>
@@ -532,7 +532,7 @@
 <div class="field">
 <label for="bestLink">Link to your best recent content</label>
 <p class="hint" id="bestLink-hint">A video, post or clip that starts with https://</p>
-<input id="bestLink" name="bestLink" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048" aria-describedby="bestLink-hint">
+<input id="bestLink" name="bestLink" type="url" inputmode="url" autocapitalize="none" spellcheck="false" aria-describedby="bestLink-hint">
 </div>
 <div class="field">
 <label for="pitch">Why should we represent you?</label>
@@ -556,7 +556,7 @@
 <div class="conditional" id="agency-fields">
 <div class="field">
 <label for="agencyName">Name of the agency or manager</label>
-<input id="agencyName" name="agencyName" type="text" maxlength="160">
+<input id="agencyName" name="agencyName" type="text">
 </div>
 <fieldset class="field" id="contractEnd" aria-describedby="contractEnd-hint">
 <legend>When does the contract end? <span class="optional">(optional)</span></legend>
@@ -564,11 +564,11 @@
 <div class="date">
 <div class="date__part">
 <label for="endMonth">Month</label>
-<input id="endMonth" name="endMonth" class="input--day" type="text" inputmode="numeric" maxlength="2">
+<input id="endMonth" name="endMonth" class="input--day" type="text" inputmode="numeric">
 </div>
 <div class="date__part">
 <label for="endYear">Year</label>
-<input id="endYear" name="endYear" class="input--year" type="text" inputmode="numeric" maxlength="4">
+<input id="endYear" name="endYear" class="input--year" type="text" inputmode="numeric">
 </div>
 </div>
 </fieldset>
@@ -579,25 +579,25 @@
 <p class="hint" id="portfolio-hint">Up to 5 links that start with https://</p>
 <div class="field">
 <label for="portfolio1">Link 1</label>
-<input id="portfolio1" name="portfolio1" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+<input id="portfolio1" name="portfolio1" type="url" inputmode="url" autocapitalize="none" spellcheck="false">
 </div>
 <details class="more">
 <summary>Add more links</summary>
 <div class="field">
 <label for="portfolio2">Link 2</label>
-<input id="portfolio2" name="portfolio2" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+<input id="portfolio2" name="portfolio2" type="url" inputmode="url" autocapitalize="none" spellcheck="false">
 </div>
 <div class="field">
 <label for="portfolio3">Link 3</label>
-<input id="portfolio3" name="portfolio3" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+<input id="portfolio3" name="portfolio3" type="url" inputmode="url" autocapitalize="none" spellcheck="false">
 </div>
 <div class="field">
 <label for="portfolio4">Link 4</label>
-<input id="portfolio4" name="portfolio4" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+<input id="portfolio4" name="portfolio4" type="url" inputmode="url" autocapitalize="none" spellcheck="false">
 </div>
 <div class="field">
 <label for="portfolio5">Link 5</label>
-<input id="portfolio5" name="portfolio5" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048">
+<input id="portfolio5" name="portfolio5" type="url" inputmode="url" autocapitalize="none" spellcheck="false">
 </div>
 </details>
 </fieldset>

@@ -19,6 +19,14 @@ test('international names are accepted', () => {
   }
 });
 
+test('findings of the review stay fixed', () => {
+  accepts(v.legalName, 'Gal·la Marcel·lí');
+  accepts(v.city, 'Col·lbató');
+  accepts(v.phone, '(+371) 2000 0000', '+37120000000');
+  rejects(v.legalName('\u3164'), 'required');
+  rejects(v.stageName('\u2800'), 'required');
+});
+
 test('text is normalised and spaces collapsed', () => {
   accepts(v.legalName, '  Anna \t  Bērziņa  ', 'Anna Bērziņa');
   accepts(v.legalName, 'Ze\u0301', 'Zé');

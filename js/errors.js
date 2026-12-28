@@ -70,8 +70,11 @@ function mark({ key, controls, result }) {
   if (link) link.textContent = message;
 }
 
+// The first control that is shown: an unticked platform has no main-platform button.
+const firstShown = (controls) => inputs(controls).find((node) => !node.closest('label[hidden]')) ?? inputs(controls)[0];
+
 export function goTo(key, controls) {
-  const [first] = inputs(controls);
+  const first = firstShown(controls);
   const folded = first.closest('details');
   if (folded) folded.open = true;
   first.focus({ preventScroll: true });
@@ -86,7 +89,7 @@ function summary(step, failures) {
   for (const { key, controls, result } of failures) {
     const item = element('li');
     item.dataset.key = key;
-    const link = element('a', { href: `#${inputs(controls)[0].id}`, textContent: errorText(result) });
+    const link = element('a', { href: `#${firstShown(controls).id}`, textContent: errorText(result) });
     link.addEventListener('click', (event) => {
       event.preventDefault();
       goTo(key, controls);
