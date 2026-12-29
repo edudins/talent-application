@@ -1,0 +1,16 @@
+// The portfolio exists in four languages; the back link returns to the projects page of the one
+// the visitor came from. Without that knowledge it stays on the default, Latvian.
+const PROJECTS = /^\/(?:(?:en|de|ru)\/)?projects\/$/;
+
+// The portfolio's projects page that `referrer` points to, or null.
+export function projectsPath(referrer, origin) {
+    if (!URL.canParse(referrer)) return null;
+    const url = new URL(referrer);
+    return url.origin === origin && PROJECTS.test(url.pathname) ? url.pathname : null;
+}
+
+if (typeof document !== 'undefined') {
+    const path = projectsPath(document.referrer, location.origin);
+    const link = document.querySelector('[data-back]');
+    if (path) link.href = new URL(path, link.href).href;
+}

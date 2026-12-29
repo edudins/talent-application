@@ -39,6 +39,7 @@ graph LR
 | Photo checks and metadata removal | [js/photo.js](js/photo.js) | `redraw` |
 | Colours and sizes | [css/tokens.css](css/tokens.css) | |
 | Page look / form controls and steps | [css/base.css](css/base.css) / [css/form.css](css/form.css) | |
+| Back button to the portfolio | [js/back.js](js/back.js), the link in [index.html](index.html) | `site-header__back` |
 | Privacy notice | [privacy.html](privacy.html) | |
 | Tests | [tests/](tests/), one `*.test.js` per subject | |
 | Requirements and decisions | [PLAN.md](PLAN.md) | |
