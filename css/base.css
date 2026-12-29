@@ -101,6 +101,13 @@ h1,
     letter-spacing: 0.02em;
 }
 
+/* On a narrow screen the centred name reaches under the back button, so give it room. */
+@media (max-width: 40rem) {
+    .site-header__back + .site-header__brand {
+        padding-top: var(--space-6);
+    }
+}
+
 .page {
     flex: 1;
     padding-block: var(--space-8) var(--space-12);
